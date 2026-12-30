@@ -1,0 +1,161 @@
+/* GuestsPage.module.css */
+
+/* ─── Banner ─── */
+.headerBanner {
+  width: 100%;
+  position: relative;
+  padding: 190px 24px 40px 24px;
+  margin-bottom: 0;
+  display: flex;
+  justify-content: center;
+  align-items: flex-end;
+  overflow: hidden;
+  min-height: 280px;
+}
+
+.headerBanner::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: 
+    linear-gradient(to bottom, 
+      rgba(45, 30, 10, 0.25) 0%, 
+      rgba(20, 15, 10, 0.45) 100%), 
+    url('/other/speakers-bg.webp') no-repeat center center;
+  background-size: cover;
+  filter: sepia(0.85) saturate(1.2) brightness(0.7) contrast(1.05) blur(2px);
+  transform: scale(1.05);
+  z-index: 1;
+}
+
+.headerContainer {
+  max-width: var(--container-max, 1280px);
+  padding: 0 24px;
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 6px;
+  position: relative;
+  z-index: 2;
+}
+
+.bannerTitle {
+  font-family: var(--font-accent, 'Space Grotesk', sans-serif);
+  font-size: clamp(3rem, 7.5vw, 4.8rem);
+  font-weight: 900;
+  color: #FFFFFF;
+  line-height: 0.95;
+  letter-spacing: -0.035em;
+  text-transform: uppercase;
+}
+
+/* ─── Group Sections ─── */
+.groupSection {
+  padding: 80px 24px;
+  position: relative;
+  overflow: hidden;
+}
+
+.groupCream { background: #F9FAFB; }
+.groupWhite { background: #FFFFFF; }
+
+.container {
+  max-width: 1280px;
+  margin: 0 auto;
+  position: relative;
+  z-index: 1;
+}
+
+/* ─── Group Header ─── */
+.groupHeader {
+  margin-bottom: 48px;
+}
+
+.sectionTag {
+  display: inline-block;
+  font-family: var(--font-accent, sans-serif);
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--color-teal, #2A9D8F);
+  margin-bottom: 10px;
+}
+
+.groupHeading {
+  font-family: var(--font-primary, sans-serif);
+  font-size: clamp(1.9rem, 3.5vw, 2.8rem);
+  font-weight: 800;
+  color: var(--color-ink, #0A0A0F);
+  margin-bottom: 8px;
+  line-height: 1.1;
+  letter-spacing: -0.02em;
+}
+
+.groupSubtitle {
+  font-size: 0.9rem;
+  color: #71717A;
+  font-weight: 400;
+  line-height: 1.65;
+  max-width: 580px;
+}
+
+/* ─── Cards Grid ─── */
+.cardsGrid {
+  display: flex;
+  justify-content: center;
+  align-items: stretch;
+  gap: 24px;
+  flex-wrap: wrap;
+}
+
+.cardWrapper {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  opacity: 0;
+}
+
+.cardWrapper[data-visible="true"] {
+  animation: cardReveal 0.85s cubic-bezier(0.25, 0.46, 0.45, 0.94) both;
+}
+
+@keyframes cardReveal {
+  from { opacity: 0; transform: translateY(36px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+/* ─── Responsive ─── */
+@media (max-width: 1024px) {
+  .groupSection { padding: 60px 24px; }
+  .groupHeader  { margin-bottom: 36px; }
+  .cardsGrid    { gap: 20px; }
+}
+
+@media (max-width: 768px) {
+  .groupSection { padding: 48px 16px; }
+  .groupHeader  { margin-bottom: 24px; }
+  .groupHeading { font-size: clamp(1.5rem, 6vw, 2rem); }
+  .cardsGrid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 14px;
+  }
+  .cardWrapper:last-child:nth-child(odd) {
+    grid-column: 1 / -1;
+    justify-self: center;
+    width: calc(50% - 7px);
+  }
+}
+
+@media (max-width: 480px) {
+  .groupSection { padding: 36px 12px; }
+  .cardsGrid    { gap: 10px; }
+  .cardWrapper:last-child:nth-child(odd) {
+    width: calc(50% - 5px);
+  }
+}

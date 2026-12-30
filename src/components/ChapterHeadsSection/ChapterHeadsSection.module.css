@@ -1,0 +1,281 @@
+/* ============================================================
+   Chapter Heads Section — Ink Accent + Distinctive Style
+   ============================================================ */
+
+.section {
+  padding: 96px 24px;
+  background: var(--color-white, #fff);
+  overflow: visible;
+  position: relative;
+}
+
+
+
+.container {
+  max-width: var(--container-max, 1280px);
+  margin: 0 auto;
+  padding: 0;
+  position: relative;
+  overflow: visible;
+  z-index: 1;
+}
+
+.welcomeText {
+  font-family: var(--font-accent, sans-serif);
+  font-size: 0.85rem;
+  font-weight: 700;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: var(--color-teal, #00B4C8);
+  text-align: center;
+  width: 100%;
+  margin: 0 auto 16px auto;
+  position: relative;
+  z-index: 2;
+  display: block;
+}
+
+/* QT Foundation Logo row */
+.qtFoundationLogo {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 16px;
+  margin-bottom: 44px;
+  position: relative;
+  z-index: 2;
+}
+
+.qtLogoImg {
+  height: 160px;
+  width: auto;
+  object-fit: contain;
+  mix-blend-mode: multiply;
+}
+
+.qtLogoText {
+  display: flex;
+  flex-direction: column;
+}
+
+.qtLogoSub {
+  font-family: var(--font-primary);
+  font-size: 1rem;
+  color: #444;
+  font-weight: 600;
+  line-height: 1.3;
+}
+
+/* ─── Scroll-reveal Layout ─── */
+.speakersGrid {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: stretch;
+  gap: 32px 24px;
+  position: relative;
+  z-index: 1;
+  padding-bottom: 60px;
+}
+
+@keyframes cardReveal {
+  from { opacity: 0; transform: translateY(44px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+.cardWrapper {
+  opacity: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+}
+.cardWrapper[data-visible="true"] {
+  animation: cardReveal 0.85s cubic-bezier(0.25, 0.46, 0.45, 0.94) both;
+}
+
+/* Group block and spacing */
+.groupBlock {
+  margin-top: 80px;
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.groupBlock:first-of-type {
+  margin-top: 48px;
+}
+
+.groupHeader {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  margin-bottom: 40px;
+  width: 100%;
+}
+
+.groupTitleRow {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  margin-bottom: 8px;
+}
+
+.groupLogoWrap {
+  width: 90px;
+  height: 40px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.groupLogoImg {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  mix-blend-mode: multiply;
+}
+
+.groupTitle {
+  font-family: var(--font-display, 'Space Grotesk', sans-serif);
+  font-size: 1.4rem;
+  font-weight: 700;
+  color: var(--color-ink, #0A0A0F);
+  margin: 0;
+  letter-spacing: -0.01em;
+}
+
+.groupDescription {
+  font-family: var(--font-primary, sans-serif);
+  font-size: 0.9rem;
+  color: #6B7280;
+  margin: 0 0 16px 0;
+  max-width: 600px;
+  line-height: 1.5;
+}
+
+.groupHeaderLine {
+  width: 50px;
+  height: 3px;
+  background: var(--color-teal, #00B4C8);
+  border-radius: 2px;
+  opacity: 0.8;
+}
+
+/* Main Section Header styling */
+.mainHeader {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  margin-bottom: 24px;
+}
+
+/* ─── Tablet ─── */
+@media (max-width: 1024px) {
+  .section { padding: 64px 24px 64px; }
+  .speakersGrid { gap: 24px 20px; }
+  .groupTitle { font-size: 1.2rem; }
+  .groupLogoWrap { width: 80px; height: 36px; }
+  .groupBlock { margin-top: 56px; }
+  .groupHeader { margin-bottom: 28px; }
+}
+
+/* ─── Mobile ─── */
+@media (max-width: 768px) {
+  .section { padding: 52px 16px 52px; }
+  .container { padding: 0; }
+  .welcomeText { font-size: 1.1rem; margin-bottom: 18px; }
+  .qtFoundationLogo { gap: 10px; margin-bottom: 30px; }
+  /* Logo bigger, heading text smaller */
+  .qtLogoImg { height: 70px; }
+  .qtLogoSub { font-size: 0.72rem; }
+  .cardWrapper { margin-top: 0 !important; }
+  /* Strict 2-col grid — consistent with all other sections */
+  .speakersGrid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 14px;
+    justify-content: unset;
+    align-items: unset;
+    padding-bottom: 32px;
+  }
+  /* Last card alone — center it */
+  .cardWrapper:last-child:nth-child(odd) {
+    grid-column: 1 / -1;
+    justify-self: center;
+    width: calc(50% - 7px);
+  }
+  .groupBlock { margin-top: 44px; }
+  .groupHeader { margin-bottom: 24px; }
+  .groupTitleRow { flex-direction: column; gap: 8px; text-align: center; }
+  .groupLogoWrap { width: 72px; height: 32px; }
+  .groupTitle { font-size: 1.1rem; line-height: 1.3; padding: 0 12px; }
+  .groupDescription { font-size: 0.8rem; line-height: 1.4; padding: 0 16px; margin-bottom: 12px; }
+}
+
+/* ─── Small Mobile ─── */
+@media (max-width: 480px) {
+  .section { padding: 40px 12px 40px; }
+  .welcomeText { font-size: 0.95rem; }
+  .qtLogoImg { height: 60px; }
+  .qtLogoSub { font-size: 0.65rem; }
+  .speakersGrid {
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+  }
+  /* Last card alone — center it */
+  .cardWrapper:last-child:nth-child(odd) {
+    grid-column: 1 / -1;
+    justify-self: center;
+    width: calc(50% - 5px);
+  }
+}
+
+/* View More Button Container */
+.viewMoreContainer {
+  display: flex;
+  justify-content: center;
+  margin-top: 48px;
+}
+
+.viewMoreBtn {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  background: var(--color-ink, #0A0A0F);
+  color: #FFFFFF;
+  border: none;
+  border-radius: 30px;
+  padding: 12px 28px;
+  font-family: var(--font-accent, 'Space Grotesk', sans-serif);
+  font-weight: 700;
+  font-size: 0.8rem;
+  text-decoration: none;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  cursor: pointer;
+  box-shadow: 0 4px 14px rgba(10, 10, 15, 0.15);
+  transition: transform 0.25s ease, box-shadow 0.25s ease, background 0.2s ease;
+}
+
+.viewMoreBtn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 18px rgba(10, 10, 15, 0.25);
+  background: #222;
+}
+
+.viewMoreBtn:active {
+  transform: translateY(0);
+}
+
+.viewMoreBtn svg {
+  transition: transform 0.25s ease;
+}
+
+.viewMoreBtn:hover svg {
+  transform: translateX(3px);
+}
+

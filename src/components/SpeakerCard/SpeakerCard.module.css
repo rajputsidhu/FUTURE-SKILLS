@@ -1,0 +1,235 @@
+/* ============================================================
+   Speaker Card — Premium Glass Reflection & Circular Avatar
+   ============================================================ */
+
+.card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  width: 220px;
+  height: 100%;
+  background: #FFFFFF;
+  border-radius: 28px; /* Smooth large rounded corners */
+  padding: 32px 20px 28px 20px;
+  box-shadow: 
+    0 10px 35px rgba(0, 0, 0, 0.03), 
+    0 1px 3px rgba(0, 0, 0, 0.01);
+  border: 1px solid rgba(197, 168, 128, 0.35); /* Soft premium gold-beige outline */
+  transition: 
+    transform 0.5s cubic-bezier(0.2, 0.8, 0.2, 1),
+    box-shadow 0.5s cubic-bezier(0.2, 0.8, 0.2, 1),
+    border-color 0.4s ease;
+  cursor: pointer;
+  position: relative;
+  overflow: hidden;
+  transform-style: preserve-3d;
+  perspective: 1000px;
+}
+
+/* Premium diagonal reflection line overlay */
+.card::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -150%;
+  width: 150%;
+  height: 100%;
+  background: linear-gradient(
+    90deg,
+    rgba(255, 255, 255, 0) 0%,
+    rgba(255, 255, 255, 0.25) 50%,
+    rgba(255, 255, 255, 0) 100%
+  );
+  transform: skewX(-25deg);
+  pointer-events: none;
+  z-index: 5;
+  transition: left 0.75s cubic-bezier(0.25, 0.8, 0.25, 1);
+}
+
+/* Hover: Lift card with 3D tilt and slide the glossy reflection */
+.card:hover {
+  transform: translateY(-10px) scale(1.03) rotateX(2deg) rotateY(-1deg);
+  box-shadow: 
+    0 20px 40px rgba(0, 0, 0, 0.05), 
+    0 30px 60px rgba(0, 0, 0, 0.03),
+    0 1px 3px rgba(0, 0, 0, 0.01);
+  border-color: #C5A880; /* Richer gold border on hover */
+  background: linear-gradient(180deg, #FFFFFF 0%, #FCF9F5 100%);
+}
+
+.card:hover::before {
+  left: 150%;
+}
+
+/* Photo Wrapper: Circular Avatar with thick white frame */
+.photoWrapper {
+  width: 120px;
+  height: 120px;
+  border-radius: 50%;
+  overflow: hidden;
+  position: relative;
+  margin-bottom: 20px;
+  background: #FFFFFF;
+  border: 4px solid #FFFFFF; /* Thick white frame */
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.06), inset 0 0 0 1px rgba(0, 0, 0, 0.04);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 2;
+  transition: 
+    border-color 0.4s ease, 
+    transform 0.4s cubic-bezier(0.25, 0.8, 0.25, 1),
+    box-shadow 0.4s ease;
+}
+
+.card:hover .photoWrapper {
+  transform: scale(1.05);
+  border-color: #FFFFFF; /* Keep frame clean white */
+  box-shadow: 
+    0 8px 20px rgba(0, 0, 0, 0.08); /* Sophisticated shadow instead of colored ring */
+}
+
+/* Photo Image */
+.speakerPhoto {
+  width: 90%;
+  height: 90%;
+  object-fit: contain;
+  object-position: bottom center;
+  border-radius: 50%;
+  transition: transform 0.45s cubic-bezier(0.25, 0.8, 0.25, 1);
+  display: block;
+}
+
+
+.card:hover .speakerPhoto {
+  transform: scale(1.08); /* Zoom in on face slightly */
+}
+
+/* Avatar placeholder */
+.avatarPlaceholder {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+}
+
+.avatarSilhouette {
+  position: absolute;
+  bottom: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 80px;
+  height: 110px;
+  opacity: 0.12;
+}
+
+.avatarInitials {
+  font-family: var(--font-primary);
+  font-weight: 800;
+  font-size: 2.2rem;
+  color: rgba(0, 0, 0, 0.35);
+  letter-spacing: -0.02em;
+  position: relative;
+  z-index: 2;
+}
+
+/* Gold Divider Dash from Mockup */
+.goldDivider {
+  width: 20px;
+  height: 2px;
+  background: #C5A880; /* Premium mockup gold */
+  border-radius: 2px;
+  margin-bottom: 20px;
+  opacity: 0.8;
+  transition: 
+    width 0.4s cubic-bezier(0.25, 0.8, 0.25, 1),
+    background-color 0.3s ease,
+    box-shadow 0.3s ease;
+  z-index: 2;
+}
+
+.card:hover .goldDivider {
+  width: 45px; /* Expands more dynamically */
+  background: #A28052; /* Richer gold on hover */
+  box-shadow: 0 0 6px rgba(197, 168, 128, 0.4); /* Subtle gold glow */
+}
+
+/* Info container */
+.info {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 5px;
+  width: 100%;
+  z-index: 2;
+  transition: transform 0.4s cubic-bezier(0.25, 0.8, 0.25, 1);
+}
+
+.card:hover .info {
+  transform: translateY(2px); /* Parallax depth effect */
+}
+
+.name {
+  font-family: var(--font-primary);
+  font-weight: 800;
+  font-size: 1.08rem;
+  color: #B39268; /* Premium gold name from mockup */
+  line-height: 1.3;
+  margin: 0;
+  transition: color 0.3s ease;
+}
+
+.card:hover .name {
+  color: #8A6739; /* Richer bronze-gold on hover */
+}
+
+.title {
+  font-family: var(--font-secondary, 'Inter', sans-serif);
+  font-size: 0.68rem;
+  color: #6B7280;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  line-height: 1.45;
+  margin: 0;
+  max-width: 190px;
+}
+
+.org {
+  font-family: var(--font-secondary, 'Inter', sans-serif);
+  font-size: 0.76rem;
+  color: #374151;
+  font-weight: 500;
+  line-height: 1.35;
+  margin: 6px 0 0 0;
+}
+
+/* ─── Responsive Adjustments ─── */
+@media (max-width: 768px) {
+  .card {
+    width: 100%;
+    padding: 28px 16px 24px 16px;
+    border-radius: 20px;
+  }
+  .photoWrapper {
+    width: 105px;
+    height: 105px;
+    border-width: 3px;
+  }
+  .name {
+    font-size: 0.95rem;
+  }
+  .title {
+    font-size: 0.65rem;
+  }
+  .org {
+    font-size: 0.72rem;
+  }
+  .goldDivider {
+    margin-bottom: 16px;
+  }
+}
